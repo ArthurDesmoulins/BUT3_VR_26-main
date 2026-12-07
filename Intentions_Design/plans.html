@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans du musée</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Archivo+Narrow:wght@500;700&display=swap">
+<style>
+/* VOICE travail, une planche de dossier d'architecte, sobre et précise
+   IDEA un jeu de plans cotés imprimés sur feuilles blanches, avec cartouche
+   PICTURE plan du RDC et plan du R+1 côte à côte, murs en poché noir, cotations en chaîne
+   COLOUR feuilles blanches #ffffff, encre #111, fond de table #e6e3dd, or #b4893a pour tout ce qui réagit au regard
+   TYPE Archivo Narrow 700 pour titres et légendes, Archivo pour le texte
+   LAYOUT titre court, puis les deux plans en pleine largeur ; coupes ; tableaux ; énigmes. Téléphone : plans empilés, défilement horizontal */
+:root{color-scheme:light dark;--bg:light-dark(#e6e3dd,#171716);--panel:light-dark(#f4f2ee,#222120);--ink:light-dark(#121212,#ecebe7);--soft:light-dark(#55524c,#a9a59d);--line:light-dark(#c9c4bb,#3a3835);--gold:light-dark(#8f6a22,#d6ae62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,48px);text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:.45em 0;max-width:70ch}
+.band{padding:clamp(24px,3.6vw,52px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);font-size:17px}
+.sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:22px}
+.sheet{background:#fff;color:#111;border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.sheet .cap{display:flex;justify-content:space-between;gap:12px;padding:12px 16px 0;font:700 17px/1.2 "Archivo Narrow",sans-serif}
+.sheet .cap span{font:400 14px/1.2 Archivo,sans-serif;color:#55524c;white-space:nowrap}
+.scroll{overflow-x:auto}
+.sheet svg{display:block;width:100%;height:auto;min-width:380px}
+.sheet svg text{font-family:Archivo,sans-serif;fill:#111}
+.sheet svg .lab{font-family:"Archivo Narrow",sans-serif;font-weight:700}
+.sheet svg .halo{paint-order:stroke;stroke:#fff;stroke-width:3.5px}
+.wide{margin-top:clamp(14px,2vw,28px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px;color:var(--soft)}
+.legend i{display:inline-block;width:18px;height:12px;vertical-align:-1px;margin-right:6px;border:1px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;font-size:14px;color:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap}
+td code{white-space:nowrap}
+code{font-size:13.5px}
+.grp td{background:color-mix(in srgb,var(--ink) 7%,transparent);font-weight:700;font-family:"Archivo Narrow",sans-serif;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
+.puz{display:grid;gap:14px}
+.card{background:var(--panel);border-radius:5px;padding:16px 18px}
+.card.rec{outline:2px solid var(--gold)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px}
+.card ol,.card ul{margin:.4em 0 0;padding-left:1.2em;font-size:15px}
+.card li{margin:.3em 0}
+.tech{font-size:14px;color:var(--soft);margin-top:8px}
+pre{background:#111;color:#eee;padding:14px 16px;border-radius:5px;font-size:13.5px;line-height:1.5;margin:0}
+.copy{font:500 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:4px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;margin-bottom:10px}
+.copy:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--ink);margin-top:22px;font-size:14px}
+.cart div{padding:8px 12px;border-right:1px solid var(--ink)}
+.cart div:last-child{border-right:0}
+.cart b{display:block;font-size:12.5px;color:var(--soft);font-weight:500}
+@media(max-width:900px){.sheets,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.cart{grid-template-columns:repeat(2,minmax(0,1fr))}.cart div:nth-child(2){border-right:0}.cart div:nth-child(-n+2){border-bottom:1px solid var(--ink)}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+<div class="wrap">
+<h1>Le musée du fossile et de la statue : plans et coupes cotés</h1>
+<p class="lede">Deux niveaux reliés par un escalier impérial : la volée centrale monte jusqu'à un palier puis se sépare en deux volées qui arrivent au premier étage. Toutes les mesures sont en mètres ; l'origine A-Frame (0 0 0) est au seuil du sas d'entrée, le visiteur regarde vers −z.</p>
+<div class="sheets">
+<figure class="sheet" style="margin:0"><div class="cap">Plan du rez-de-chaussée<span>niveau ±0,00</span></div><div class="scroll"><svg id="p0" viewBox="0 0 440 620" role="img" aria-label="Plan coté du rez-de-chaussée"></svg></div></figure>
+<figure class="sheet" style="margin:0"><div class="cap">Plan du premier étage<span>niveau +6,40</span></div><div class="scroll"><svg id="p1" viewBox="0 0 440 620" role="img" aria-label="Plan coté du premier étage"></svg></div></figure>
+</div>
+<div class="legend"><span><i style="background:#111"></i>Mur coupé (0,40)</span><span><i style="background:#fff"></i>Sol</span><span><i style="background:#b4893a;border-color:#b4893a"></i>Élément d'énigme</span><span>A–A, B–B : traits de coupe</span><span>Flèche : sens de la montée</span></div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<figure class="sheet" style="margin:0"><div class="cap">Coupe longitudinale A–A<span>sur l'axe x = 0</span></div><div class="scroll"><svg id="sa" viewBox="0 0 600 270" role="img" aria-label="Coupe longitudinale A-A"></svg></div></figure>
+<div class="two wide">
+<figure class="sheet" style="margin:0"><div class="cap">Coupe transversale B–B<span>à z = −22,00, vue vers le palier</span></div><div class="scroll"><svg id="sb" viewBox="0 0 400 270" role="img" aria-label="Coupe transversale B-B"></svg></div></figure>
+<div>
+<h2>Niveaux et hauteurs</h2>
+<table>
+<thead><tr><th>Niveau</th><th class="n">Cote</th><th>Hauteur libre</th></tr></thead>
+<tbody>
+<tr><td>Sol du rez-de-chaussée</td><td class="n">±0,00</td><td>6,00 m sous plancher</td></tr>
+<tr><td>Plafond bas du sas d'entrée</td><td class="n">+4,00</td><td>4,00 m : on entre comprimé, la salle s'ouvre ensuite</td></tr>
+<tr><td>Palier intermédiaire</td><td class="n">+3,20</td><td>9,20 m jusqu'à la toiture (double hauteur)</td></tr>
+<tr><td>Plancher du premier étage</td><td class="n">+6,40</td><td>épaisseur 0,40</td></tr>
+<tr><td>Œil du visiteur au R+1</td><td class="n">+8,00</td><td>caméra à 1,60 m</td></tr>
+<tr><td>Sous-face de la toiture</td><td class="n">+12,40</td><td>6,00 m au R+1</td></tr>
+<tr><td>Dessus de la toiture</td><td class="n">+12,80</td><td>épaisseur 0,40</td></tr>
+</tbody>
+</table>
+<p style="font-size:15px;color:var(--soft);margin-top:12px">Escalier : 40 marches de 0,16 m de haut et 0,30 m de profondeur (pente 28°), en deux fois 20 hauteurs. Chaque volée mesure 5,70 m au sol.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Composants et positions A-Frame</h2>
+<p style="font-size:15px;color:var(--soft);margin-bottom:12px">Dimensions en largeur (x) × hauteur (y) × profondeur (z). La position est le centre de l'objet, comme dans A-Frame.</p>
+<div class="scroll"><table>
+<thead><tr><th>Élément</th><th class="n">Dimensions</th><th>Position (x y z)</th><th>Primitive</th></tr></thead>
+<tbody id="comp"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Les énigmes</h2>
+<p style="margin-bottom:18px">Tout se fait au regard (curseur <code>fuse</code>, 2 s) et seulement de près (<code>far: 4.5</code>). Les deux énigmes recommandées utilisent le même geste, pour que le visiteur apprenne au rez-de-chaussée ce qu'il refera à l'étage, sans texte.</p>
+<div class="two">
+<div class="puz">
+<h3>Le squelette de dinosaure</h3>
+<div class="card rec"><span class="tag">Recommandée</span><h3>Les os perdus</h3>
+<p>Le squelette a la tête tournée vers le sas, vers le visiteur. Il lui manque trois os : une côte, un fémur et une vertèbre de la queue. Ils sont posés au pied de trois colonnes, chacun sous un petit spot, avec une lueur or pâle qui pulse lentement.</p>
+<ol><li>Le visiteur fixe un os : il se soulève de 1 m puis glisse en 4 s jusqu'à sa place sur le squelette. Une note grave sonne.</li>
+<li>Après le troisième os, le cou du dinosaure pivote lentement (6 s) et sa tête se tourne vers l'escalier.</li>
+<li>Une respiration grave et douce part du crâne. Six lumières au sol s'allument une à une jusqu'à la volée centrale.</li></ol>
+<p class="tech">Côte en (−5 0.15 −5), fémur en (5 0.15 −9), vertèbre en (−5 0.15 −13). Une <code>animation__retour</code> sur <code>position</code> pour chaque os, un compteur qui émet <code>dino-ok</code>.</p></div>
+<div class="card"><h3>Le cœur dans la cage</h3>
+<p>Une petite lumière chaude flotte dans la cage thoracique. On ne peut la viser que par un seul espace entre deux côtes : il faut faire le tour du podium pour trouver l'angle. Quand on la fixe, elle s'allume fort et projette l'ombre des côtes au sol, en rayures qui pointent toutes vers l'escalier.</p>
+<p class="tech">Mettre les côtes dans la liste du <code>raycaster</code> pour qu'elles bloquent le regard ; lumière <code>point</code> avec <code>castShadow</code>.</p></div>
+<div class="card"><h3>Les empreintes</h3>
+<p>Trois empreintes or pâle apparaissent au sol autour du podium. Chaque fois que le visiteur se tient dessus, le squelette lève une patte et avance d'un pas. Au troisième pas, il se tourne vers l'escalier.</p>
+<p class="tech">Pas de regard ici : un petit composant qui teste la distance du <code>#rig</code> (moins de 0,8 m) à chaque <code>tick</code>.</p></div>
+</div>
+<div class="puz">
+<h3>La statue du premier étage</h3>
+<div class="card rec"><span class="tag">Recommandée</span><h3>Les trois lumières</h3>
+<p>La statue fait face à l'escalier, la main ouverte et vide. Sur six tableaux, trois (T2, T4, T6) ont une petite sphère dorée peinte dans le paysage gris, avec un léger bourdonnement.</p>
+<ol><li>Le visiteur fixe la sphère : elle sort du tableau et vient tourner autour de la main de la statue. Une note sonne, la même que pour les os du rez-de-chaussée.</li>
+<li>À la troisième sphère, la statue pivote de 180° (8 s) et tend le bras vers la niche nord.</li>
+<li>Le tableau de la niche s'éclaire : sa toile grise devient un blanc lumineux puis s'efface. C'est un passage.</li></ol>
+<p class="tech">Les tableaux alternent gauche et droite : le visiteur est obligé de traverser et de faire le tour de la statue. Événement final <code>passage-ouvert</code>.</p></div>
+<div class="card"><h3>Ce que regarde la statue</h3>
+<p>La tête de la statue est tournée vers un tableau. Si le visiteur fixe ce tableau, la tête pivote vers un autre, puis un troisième. Au troisième, elle se tourne vers la niche et le passage s'ouvre.</p>
+<p class="tech">Une simple liste de cibles dans l'ordre ; une seule cible active à la fois.</p></div>
+<div class="card"><h3>La mélodie</h3>
+<p>La statue fredonne trois notes en boucle. Trois tableaux jouent chacun une note quand on les fixe. Il faut les regarder dans le même ordre que la mélodie.</p>
+<p class="tech">Plus difficile pour un visiteur qui n'entend pas bien : à garder en bonus, pas comme unique énigme.</p></div>
+</div>
+</div>
+<div class="card wide"><h3>La fin : traverser le tableau</h3>
+<p>Une fois ouvert, le tableau de la niche (ouverture 2,40 × 3,60, au ras du sol) laisse voir un couloir de brume blanche, de 2,40 m de large et 12,00 m de long. Le visiteur entre dedans. À 1,50 m après le cadre (z = +4,50), le brouillard devient blanc et dense en 4 s, la nappe sonore monte puis s'arrête. L'écran reste blanc : fin de l'expérience, sans texte.</p>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap two">
+<div>
+<h2>Les marches en une boucle</h2>
+<p style="font-size:15px">Les trois volées font 57 boîtes : mieux vaut les créer en JS que les écrire à la main. Chaque marche est un bloc plein posé au sol.</p>
+<button class="copy" id="cp" type="button">Copier le code</button>
+<span id="cpok" style="font-size:14px;color:var(--soft);margin-left:8px"></span>
+</div>
+<div class="scroll"><pre id="code">// 19 marches par volée : hauteur 0.16, profondeur 0.30
+const scene = document.querySelector("a-scene");
+function marche(x, largeur, h, z) {
+  const m = document.createElement("a-box");
+  m.setAttribute("width", largeur);
+  m.setAttribute("height", h);
+  m.setAttribute("depth", 0.3);
+  m.setAttribute("position", `${x} ${h / 2} ${z}`);
+  m.setAttribute("color", "#4A463F");
+  scene.appendChild(m);
+}
+for (let n = 1; n &lt;= 19; n++) {
+  marche(0, 3.0, 0.16 * n, -19.15 - 0.3 * n);       // volée centrale
+  marche(-8, 2.0, 3.2 + 0.16 * n, -25.15 + 0.3 * n); // volée ouest
+  marche(8, 2.0, 3.2 + 0.16 * n, -25.15 + 0.3 * n);  // volée est
+}</pre></div>
+</div>
+<div class="wrap">
+<div class="cart"><div><b>Projet</b>Espaces liminaux · musée</div><div><b>Planche</b>Plans, coupes, composants</div><div><b>Unités</b>mètres, axes A-Frame</div><div><b>Date</b>07/12/2026</div></div>
+</div>
+</section>
+
+<script>
+{
+const GOLD = '#b4893a';
+const f = v => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',');
+const t = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 10}" ${o.anchor ? `text-anchor="${o.anchor}"` : ''} ${o.cls ? `class="${o.cls}"` : 'class="halo"'} ${o.rot ? `transform="rotate(${o.rot} ${x} ${y})"` : ''} ${o.fill ? `style="fill:${o.fill}"` : ''}>${s}</text>`;
+const tick = (x, y) => `<line x1="${x - 3.5}" y1="${y + 3.5}" x2="${x + 3.5}" y2="${y - 3.5}" stroke="#111" stroke-width="1.1"/>`;
+const dH = (xa, xb, y, s) => `<line x1="${xa}" y1="${y}" x2="${xb}" y2="${y}" stroke="#111" stroke-width=".6"/>${tick(xa, y)}${tick(xb, y)}${t((xa + xb) / 2, y - 3.5, s, {fs: 9.5, anchor: 'middle'})}`;
+const dV = (ya, yb, x, s) => `<line x1="${x}" y1="${ya}" x2="${x}" y2="${yb}" stroke="#111" stroke-width=".6"/>${tick(x, ya)}${tick(x, yb)}${t(x - 3.5, (ya + yb) / 2, s, {fs: 9.5, anchor: 'middle', rot: -90})}`;
+
+/* ---------- plans ---------- */
+function plan(level) {
+  const k = 15, mx = 78, my = 58;
+  const X = x => mx + (x + 9.4) * k, Y = z => my + (3.4 - z) * k;
+  const P = (x, z) => `${X(x).toFixed(1)} ${Y(z).toFixed(1)}`;
+  const A = r => `A${r * k} ${r * k} 0 0 0`;
+  const inner = `M${P(-3,0)} L${P(-6,0)} ${A(3)} ${P(-9,-3)} L${P(-9,-25)} ${A(3)} ${P(-6,-28)} L${P(6,-28)} ${A(3)} ${P(9,-25)} L${P(9,-3)} ${A(3)} ${P(6,0)} L${P(3,0)} L${P(3,3)} L${P(-3,3)} Z`;
+  const outer = `M${P(-3.4,0.4)} L${P(-6,0.4)} ${A(3.4)} ${P(-9.4,-3)} L${P(-9.4,-25)} ${A(3.4)} ${P(-6,-28.4)} L${P(6,-28.4)} ${A(3.4)} ${P(9.4,-25)} L${P(9.4,-3)} ${A(3.4)} ${P(6,0.4)} L${P(3.4,0.4)} L${P(3.4,3.4)} L${P(-3.4,3.4)} Z`;
+  const R = (x1, z1, x2, z2, a) => `<rect x="${X(Math.min(x1,x2))}" y="${Y(Math.max(z1,z2))}" width="${Math.abs(x2-x1)*k}" height="${Math.abs(z2-z1)*k}" ${a || ''}/>`;
+  const id = 'cl' + level;
+  let h = `<defs><clipPath id="${id}"><path d="${inner}"/></clipPath></defs>`;
+  h += `<path d="${inner}" fill="#fff"/>`;
+  const treads = (x1, x2, z0, dir) => { let s = ''; for (let n = 0; n <= 19; n++) { const z = z0 + dir * 0.3 * n; s += `<line x1="${X(x1)}" y1="${Y(z)}" x2="${X(x2)}" y2="${Y(z)}" stroke="#111" stroke-width=".7"/>`; } return s + R(x1, z0, x2, z0 + dir * 5.7, 'fill="none" stroke="#111" stroke-width=".9"'); };
+  const arrow = (x, za, zb) => { const ya = Y(za), yb = Y(zb), d = yb > ya ? 1 : -1; return `<circle cx="${X(x)}" cy="${ya}" r="2.2" fill="#111"/><line x1="${X(x)}" y1="${ya}" x2="${X(x)}" y2="${yb}" stroke="#111" stroke-width="1"/><path d="M${X(x)-4} ${yb - d*7} L${X(x)} ${yb} L${X(x)+4} ${yb - d*7}" fill="none" stroke="#111" stroke-width="1"/>`; };
+  if (level === 0) {
+    h += `<g clip-path="url(#${id})">${R(-9,-25,9,-28,'fill="#ecebe8"')}</g>`;
+    h += treads(-1.5, 1.5, -19.3, -1) + arrow(0, -19.6, -24.7);
+    h += treads(-9, -7, -25, 1) + arrow(-8, -24.7, -19.6);
+    h += treads(7, 9, -25, 1) + arrow(8, -24.7, -19.6);
+    h += R(-3.65, -15, -3.35, -25, 'fill="#111"') + R(3.35, -15, 3.65, -25, 'fill="#111"');
+    h += R(-1.2, -7, 1.2, -13, 'fill="#f1efe9" stroke="#111" stroke-width="1"');
+    h += `<path d="M${P(0,-6.6)} L${P(0,-12.8)}" stroke="#111" stroke-width="1.6" stroke-dasharray="3 2"/>` + [-8.2,-8.8,-9.4,-10].map(z => `<line x1="${X(-0.6)}" y1="${Y(z)}" x2="${X(0.6)}" y2="${Y(z)}" stroke="#111" stroke-width=".8"/>`).join('') + R(-0.25, -6.6, 0.25, -7.6, 'fill="#111"');
+    [[-5,-5],[5,-9],[-5,-13]].forEach(([x,z]) => { h += `<circle cx="${X(x) + (x<0?10:-10)}" cy="${Y(z)}" r="3.4" fill="${GOLD}"/>`; });
+    [-5,-9,-13].forEach(z => [-5,5].forEach(x => { h += `<circle cx="${X(x)}" cy="${Y(z)}" r="${0.4*k}" fill="#fff" stroke="#111" stroke-width="1.3"/>`; }));
+    h += `<circle cx="${X(0)}" cy="${Y(1.5)}" r="4.5" fill="#111"/>`;
+    h += t(X(0), Y(1.5) - 9, 'Spawn', {fs: 10, anchor: 'middle', cls: 'lab halo'});
+    h += t(X(3.4) + 6, Y(1.8), 'Sas · HSP 4,00', {fs: 9});
+    h += t(X(0), Y(-3.2), 'Hall des fossiles', {fs: 11, anchor: 'middle', cls: 'lab halo'});
+    h += t(X(1.5) + 5, Y(-10) + 4, 'Podium 2,40 × 6,00 · h 0,50', {fs: 9});
+    h += t(X(0), Y(-26.6) + 4, 'Palier +3,20', {fs: 10, anchor: 'middle', cls: 'lab halo'});
+    h += t(X(0), Y(-16.5), 'Volée centrale 3,00', {fs: 9, anchor: 'middle'});
+    h += t(X(-5.3), Y(-22), 'murs 3,20 h', {fs: 9, anchor: 'middle', rot: -90});
+    h += t(X(-4.4), Y(-3.1), 'Ø 0,80', {fs: 9, anchor: 'middle'});
+    h += t(X(-9.4) + 4, Y(-28.4) + 30, 'os à retrouver', {fs: 9, cls: 'halo', fill: GOLD}).replace('x="', 'x="') ;
+    h += `<circle cx="${X(-9.4) - 2}" cy="${Y(-28.4) + 27}" r="3.4" fill="${GOLD}"/>`;
+    // dimension chains
+    const zl = [0,-5,-9,-13,-19.3,-25,-28], xl = X(-9.4) - 26;
+    for (let i = 0; i < zl.length - 1; i++) h += dV(Y(zl[i]), Y(zl[i+1]), xl, f(zl[i] - zl[i+1]));
+    h += dV(Y(3), Y(0), xl, '3,00');
+    h += dV(Y(0), Y(-28), xl - 22, '28,00');
+    const xr = X(9.4) + 22;
+    h += dV(Y(-7), Y(-13), xr, '6,00') + dV(Y(-15), Y(-25), xr, '10,00') + dV(Y(-13), Y(-15), xr, '2,00');
+    h += t(xr + 12, Y(-10), 'podium', {fs: 9, anchor: 'middle', rot: -90}) + t(xr + 12, Y(-20), 'murs d\'échiffre', {fs: 9, anchor: 'middle', rot: -90});
+    const xs = [-9,-7,-3.5,-1.5,1.5,3.5,7,9], yb = Y(-28.4) + 22;
+    for (let i = 0; i < xs.length - 1; i++) h += dH(X(xs[i]), X(xs[i+1]), yb, f(xs[i+1] - xs[i]));
+    h += dH(X(-9), X(9), yb + 22, '18,00');
+    h += dH(X(-3), X(3), Y(3.4) - 14, '6,00');
+    h += dH(X(-5), X(5), Y(-5) + 16, '10,00 entraxe');
+    // section marks
+    h += `<line x1="${X(0)}" y1="${Y(3.4)-56}" x2="${X(0)}" y2="${Y(3.4)-44}" stroke="#111" stroke-width="2"/>` + t(X(0) + 6, Y(3.4) - 46, 'A', {fs: 11, cls: 'lab halo'});
+    h += `<line x1="${X(-9.4)-6}" y1="${Y(-22)}" x2="${X(-9.4)+3}" y2="${Y(-22)}" stroke="#111" stroke-width="2"/><line x1="${X(9.4)-3}" y1="${Y(-22)}" x2="${X(9.4)+6}" y2="${Y(-22)}" stroke="#111" stroke-width="2"/>` + t(X(9.4) + 9, Y(-22) + 4, 'B', {fs: 11, cls: 'lab halo'});
+  } else {
+    h += `<g clip-path="url(#${id})">${R(-9,-25,9,-28,'fill="none" stroke="#111" stroke-width=".7" stroke-dasharray="4 3"')}<line x1="${X(-7)}" y1="${Y(-19.3)}" x2="${X(7)}" y2="${Y(-28)}" stroke="#111" stroke-width=".6"/><line x1="${X(7)}" y1="${Y(-19.3)}" x2="${X(-7)}" y2="${Y(-28)}" stroke="#111" stroke-width=".6"/></g>`;
+    h += treads(-9, -7, -25, 1) + arrow(-8, -24.7, -19.6);
+    h += treads(7, 9, -25, 1) + arrow(8, -24.7, -19.6);
+    h += R(-7, -19.25, 7, -19.35, 'fill="#111"') + R(-7.05, -19.3, -6.95, -25, 'fill="#111"') + R(6.95, -19.3, 7.05, -25, 'fill="#111"');
+    h += t(X(0), Y(-22.4), 'Vide sur RDC', {fs: 11, anchor: 'middle', cls: 'lab halo'}) + t(X(0), Y(-22.4) + 13, 'garde-corps h 1,10', {fs: 9, anchor: 'middle'});
+    h += R(-0.6, -8.4, 0.6, -9.6, 'fill="#fff" stroke="#111" stroke-width="1.3"') + `<circle cx="${X(0)}" cy="${Y(-9)}" r="${0.3*k}" fill="#111"/>`;
+    h += t(X(0.9), Y(-9) + 4, 'Statue · socle 1,20', {fs: 10, cls: 'lab halo'});
+    const tabs = [[-1,-4,'T1'],[-1,-9,'T2'],[-1,-14,'T3'],[1,-4,'T4'],[1,-9,'T5'],[1,-14,'T6']];
+    tabs.forEach(([s,z,n]) => { const gold = n === 'T2' || n === 'T4' || n === 'T6'; h += R(s*9 - s*0.08, z - 0.8, s*9, z + 0.8, `fill="${gold ? GOLD : '#111'}"`) + R(s*8.92 - s*0.25, z - 0.8, s*8.92, z + 0.8, `fill="none" stroke="${gold ? GOLD : '#111'}" stroke-width="1"`) + t(X(s*8.3), Y(z) + 4, n, {fs: 10, anchor: 'middle', cls: 'lab halo', fill: gold ? GOLD : null}); });
+    h += R(-1.2, 3, 1.2, 3.4, 'fill="#fff"') + R(-1.4, 2.9, -1.2, 3.4, 'fill="' + GOLD + '"') + R(1.2, 2.9, 1.4, 3.4, 'fill="' + GOLD + '"');
+    h += `<path d="M${P(-1.2,3.4)} L${P(-1.2,4.8)} M${P(1.2,3.4)} L${P(1.2,4.8)}" stroke="#111" stroke-width=".8" stroke-dasharray="3 2"/>`;
+    h += t(X(0), Y(3.4) - 20, 'vers l\'au-delà ↑', {fs: 9, anchor: 'middle'});
+    h += t(X(0), Y(1.6), 'Niche', {fs: 10, anchor: 'middle', cls: 'lab halo'}) + t(X(0), Y(1.6) + 12, 'tableau-passage', {fs: 9, anchor: 'middle', fill: GOLD});
+    h += t(X(0), Y(-3.6), 'Galerie de la statue', {fs: 11, anchor: 'middle', cls: 'lab halo'});
+    h += t(X(0), Y(-17.4), 'Arrivée des volées', {fs: 9, anchor: 'middle'});
+    const zl = [0,-4,-9,-14,-19.3], xl = X(-9.4) - 26;
+    for (let i = 0; i < zl.length - 1; i++) h += dV(Y(zl[i]), Y(zl[i+1]), xl, f(zl[i] - zl[i+1]));
+    h += dV(Y(-19.3), Y(-28), xl, '8,70') + dV(Y(3), Y(0), xl, '3,00');
+    h += dV(Y(0), Y(-9), X(9.4) + 22, '9,00') + t(X(9.4) + 34, Y(-4.5), 'axe statue', {fs: 9, anchor: 'middle', rot: -90});
+    h += dV(Y(-19.3), Y(-25), X(9.4) + 22, '5,70');
+    h += dH(X(-1.2), X(1.2), Y(3.4) - 8, '2,40');
+    h += dH(X(-3), X(3), Y(3.4) - 34, '6,00');
+    h += dH(X(-9), X(-7), Y(-28.4) + 22, '2,00') + dH(X(-7), X(7), Y(-28.4) + 22, '14,00') + dH(X(7), X(9), Y(-28.4) + 22, '2,00');
+    h += dH(X(-9), X(9), Y(-28.4) + 44, '18,00');
+    h += t(X(-9.4) - 2, Y(-28.4) + 64, 'Tableaux 1,60 × 1,20, centre à 1,60 m du sol · T2, T4, T6 : sphère dorée', {fs: 9});
+  }
+  h += `<path d="${outer} ${inner}" fill="#111" fill-rule="evenodd"/>`;
+  return h;
+}
+document.getElementById('p0').innerHTML = plan(0);
+document.getElementById('p1').innerHTML = plan(1);
+
+/* ---------- coupe A-A ---------- */
+{
+  const k = 14, mx = 70, oy = 222;
+  const X = z => mx + (3.4 - z) * k, Y = y => oy - y * k;
+  const B = (z1, z2, y1, y2, a) => `<rect x="${X(Math.max(z1,z2))}" y="${Y(Math.max(y1,y2))}" width="${Math.abs(z1-z2)*k}" height="${Math.abs(y2-y1)*k}" ${a || 'fill="#111"'}/>`;
+  let h = `<rect x="${X(3.4) - 10}" y="${Y(0)}" width="${31.8*k + 20}" height="8" fill="#e4e1da"/><line x1="${X(3.4) - 10}" y1="${Y(0)}" x2="${X(-28.4) + 10}" y2="${Y(0)}" stroke="#111" stroke-width="1.4"/>`;
+  [-5,-9,-13].forEach(z => { h += B(z + 0.4, z - 0.4, 0, 6, 'fill="none" stroke="#999" stroke-width=".8"'); });
+  h += B(-15, -25, 0, 3.2, 'fill="none" stroke="#999" stroke-width=".8"');
+  h += `<line x1="${X(-25)}" y1="${Y(3.2)}" x2="${X(-19.3)}" y2="${Y(6.4)}" stroke="#777" stroke-width="1" stroke-dasharray="4 3"/>` + t(X(-16.5), Y(4.6), 'volées latérales (derrière)', {fs: 9, anchor: 'middle'});
+  h += B(3, 3.4, 0, 6.4) + B(3, 3.4, 10, 12.8);
+  h += `<rect x="${X(3.4)}" y="${Y(10)}" width="${0.4*k}" height="${3.6*k}" fill="none" stroke="${GOLD}" stroke-width="2"/>`;
+  h += B(0, 3, 4, 4.3) + B(0, 0.4, 4.3, 6.0) + B(3, -19.3, 6, 6.4) + B(3.4, -28.4, 12.4, 12.8) + B(-28, -28.4, 0, 12.8);
+  let st = `M${X(-19.3)} ${Y(0)}`;
+  for (let n = 1; n <= 20; n++) { const z = -19.3 - 0.3 * (n - 1); st += ` L${X(z)} ${Y(0.16*n)}`; if (n < 20) st += ` L${X(z - 0.3)} ${Y(0.16*n)}`; }
+  st += ` L${X(-28)} ${Y(3.2)} L${X(-28)} ${Y(0)} Z`;
+  h += `<path d="${st}" fill="#111"/>`;
+  h += B(-19.25, -19.35, 6.4, 7.5);
+  h += B(-7, -13, 0, 0.5);
+  h += `<path d="M${X(-12.9)} ${Y(1.1)} Q${X(-11.6)} ${Y(2.7)} ${X(-10.6)} ${Y(2.8)} Q${X(-9)} ${Y(3.1)} ${X(-8.2)} ${Y(3.1)} L${X(-7.4)} ${Y(3.7)}" fill="none" stroke="#111" stroke-width="2"/><rect x="${X(-6.5)}" y="${Y(3.95)}" width="${1*k}" height="${0.55*k}" fill="#111"/>` + [[-10.8,-11.3],[-10.4,-10.1],[-8.5,-8.9],[-8.1,-7.7]].map(([a,b]) => `<line x1="${X(a)}" y1="${Y(2.7)}" x2="${X(b)}" y2="${Y(0.5)}" stroke="#111" stroke-width="1.4"/>`).join('') + [-9.4,-9.0,-8.6,-10.0].map(z => `<line x1="${X(z)}" y1="${Y(3.0)}" x2="${X(z)}" y2="${Y(1.9)}" stroke="#111" stroke-width=".9"/>`).join('');
+  h += B(-8.4, -9.6, 6.4, 7.4) + `<path d="M${X(-8.75)} ${Y(7.4)} L${X(-8.85)} ${Y(9.3)} L${X(-9.15)} ${Y(9.3)} L${X(-9.25)} ${Y(7.4)} Z" fill="#111"/><circle cx="${X(-9)}" cy="${Y(9.55)}" r="${0.25*k}" fill="#111"/>`;
+  const man = (z, y) => `<circle cx="${X(z)}" cy="${Y(y + 1.62)}" r="2.6" fill="#555"/><line x1="${X(z)}" y1="${Y(y + 1.45)}" x2="${X(z)}" y2="${Y(y)}" stroke="#555" stroke-width="2"/>`;
+  h += man(1.5, 0) + man(-3, 6.4);
+  h += t(X(1.5), Y(2.1), 'spawn', {fs: 9, anchor: 'middle'}) + t(X(0.3), Y(8.3), 'tableau-passage', {fs: 9, fill: GOLD});
+  h += t(X(-9.8), Y(4.5), 'squelette h 3,40', {fs: 9, anchor: 'middle'}) + t(X(-9), Y(10.2), 'statue 2,40', {fs: 9, anchor: 'middle'});
+  [[0,'±0,00',-16.5],[3.2,'+3,20',-26.2],[6.4,'+6,40',-14],[12.4,'+12,40',-14]].forEach(([y,s,z]) => { h += `<path d="M${X(z)-5} ${Y(y)-7} L${X(z)} ${Y(y)} L${X(z)+5} ${Y(y)-7}" fill="none" stroke="#111" stroke-width=".8"/>` + t(X(z) + 8, Y(y) - 3, s, {fs: 9.5, cls: 'lab halo'}); });
+  const xr = X(-28.4) + 20;
+  h += dV(Y(0), Y(6), xr, '6,00') + dV(Y(6), Y(6.4), xr + 16, '0,40') + dV(Y(6.4), Y(12.4), xr, '6,00') + dV(Y(12.4), Y(12.8), xr + 16, '0,40');
+  h += dV(Y(0), Y(4), X(3.4) - 18, '4,00') + dV(Y(6.4), Y(10), X(3.4) - 18, '3,60');
+  const zs = [3,0,-19.3,-25,-28], yb = Y(0) + 24;
+  for (let i = 0; i < zs.length - 1; i++) h += dH(X(zs[i]), X(zs[i+1]), yb, f(zs[i] - zs[i+1]));
+  h += t(X(-22.1), yb + 14, '19 × 0,30', {fs: 9, anchor: 'middle'});
+  document.getElementById('sa').innerHTML = h;
+}
+
+/* ---------- coupe B-B ---------- */
+{
+  const k = 13, mx = 70, oy = 216;
+  const X = x => mx + (x + 9.4) * k, Y = y => oy - y * k;
+  const B = (x1, x2, y1, y2, a) => `<rect x="${X(Math.min(x1,x2))}" y="${Y(Math.max(y1,y2))}" width="${Math.abs(x2-x1)*k}" height="${Math.abs(y2-y1)*k}" ${a || 'fill="#111"'}/>`;
+  let h = `<rect x="${X(-9.4) - 10}" y="${Y(0)}" width="${18.8*k + 20}" height="8" fill="#e4e1da"/><line x1="${X(-9.4) - 10}" y1="${Y(0)}" x2="${X(9.4) + 10}" y2="${Y(0)}" stroke="#111" stroke-width="1.4"/>`;
+  h += B(-9, 9, 0, 3.2, 'fill="#f1efe9" stroke="#999" stroke-width=".8"') + t(X(0), Y(2.6), 'palier massif (au fond)', {fs: 9, anchor: 'middle'});
+  h += `<line x1="${X(-9)}" y1="${Y(6.4)}" x2="${X(9)}" y2="${Y(6.4)}" stroke="#999" stroke-width=".8" stroke-dasharray="4 3"/>` + t(X(0), Y(6.4) - 4, 'niveau R+1 +6,40', {fs: 9, anchor: 'middle'});
+  h += B(-9.4, -9, 0, 12.8) + B(9, 9.4, 0, 12.8) + B(-9.4, 9.4, 12.4, 12.8);
+  h += B(-1.5, 1.5, 0, 1.44) + B(-3.65, -3.35, 0, 3.2) + B(3.35, 3.65, 0, 3.2);
+  h += B(-9, -7, 0, 4.8) + B(7, 9, 0, 4.8) + B(-7.05, -6.95, 4.8, 5.9) + B(6.95, 7.05, 4.8, 5.9);
+  const man = (x, y) => `<circle cx="${X(x)}" cy="${Y(y + 1.62)}" r="2.6" fill="#555"/><line x1="${X(x)}" y1="${Y(y + 1.45)}" x2="${X(x)}" y2="${Y(y)}" stroke="#555" stroke-width="2"/>`;
+  h += man(8, 4.8) + man(0, 1.44);
+  const xs = [-9,-7,-3.5,-1.5,1.5,3.5,7,9], yb = Y(0) + 24;
+  for (let i = 0; i < xs.length - 1; i++) h += dH(X(xs[i]), X(xs[i+1]), yb, f(xs[i+1] - xs[i]).replace(',00', ''));
+  h += dV(Y(0), Y(4.8), X(9.4) + 18, '4,80') + dV(Y(4.8), Y(12.4), X(9.4) + 18, '7,60') + dV(Y(0), Y(3.2), X(-9.4) - 18, '3,20') + dV(Y(0), Y(1.44), X(-1.5) - 8, '1,44');
+  document.getElementById('sb').innerHTML = h;
+}
+
+/* ---------- composants ---------- */
+const C = [
+ ['Structure'],
+ ['Sol du rez-de-chaussée','18,00 × 0,10 × 31,00','0 -0.05 -12.5','a-box'],
+ ['Murs latéraux (×2)','0,40 × 12,40 × 22,00','±9.2 6.2 -14','a-box'],
+ ['Mur sud','12,00 × 12,40 × 0,40','0 6.2 -28.2','a-box'],
+ ['Murs nord (×2), de part et d\'autre du sas','3,00 × 12,40 × 0,40','±4.5 6.2 0.2','a-box'],
+ ['Angles arrondis (×4), rayon intérieur 3,00','R 3,20 × 12,40, quart de cercle','±6 6.2 -3 et ±6 6.2 -25','a-cylinder open-ended, theta-length 90, side double'],
+ ['Joues du sas (×2)','0,40 × 12,40 × 3,00','±3.2 6.2 1.5','a-box'],
+ ['Fond du sas (RDC)','6,80 × 6,40 × 0,40','0 3.2 3.2','a-box'],
+ ['Plafond bas du sas','6,00 × 0,30 × 3,00','0 4.15 1.5','a-box'],
+ ['Linteau au-dessus du sas','6,00 × 2,00 × 0,40','0 5 0.2','a-box'],
+ ['Plancher du R+1','18,00 × 0,40 × 19,30','0 6.2 -9.65','a-box'],
+ ['Plancher de la niche','6,00 × 0,40 × 3,00','0 6.2 1.5','a-box'],
+ ['Fond de niche, montants (×2)','1,80 × 6,00 × 0,40','±2.1 9.4 3.2','a-box'],
+ ['Fond de niche, linteau','2,40 × 2,40 × 0,40','0 11.2 3.2','a-box'],
+ ['Toiture','18,00 × 0,40 × 31,00','0 12.6 -12.5','a-box'],
+ ['Rez-de-chaussée'],
+ ['Colonnes (×6)','Ø 0,80 × 6,00','±5 3 -5 / -9 / -13','a-cylinder radius 0.4'],
+ ['Podium','2,40 × 0,50 × 6,00','0 0.25 -10','a-box'],
+ ['Squelette (enveloppe)','1,60 × 3,40 × 6,20','groupe posé en 0 0.5 -10','a-entity + boîtes, cylindres, a-torus'],
+ ['Os à retrouver (×3)','≈ 0,20 × 0,20 × 0,80','-5 0.15 -5 · 5 0.15 -9 · -5 0.15 -13','a-cylinder / a-box, .interactable'],
+ ['Murs d\'échiffre (×2)','0,30 × 3,20 × 10,00','±3.5 1.6 -20','a-box'],
+ ['Volée centrale, marche n (1 à 19)','3,00 × 0,16 n × 0,30','0 0.08n (-19.15 - 0.30n)','a-box (voir boucle)'],
+ ['Palier (massif)','18,00 × 3,20 × 3,00','0 1.6 -26.5','a-box'],
+ ['Volées latérales, marche n (×2)','2,00 × (3,20 + 0,16 n) × 0,30','±8 · y = h/2 · (-25.15 + 0.30n)','a-box (voir boucle)'],
+ ['Premier étage'],
+ ['Garde-corps sur le vide','14,00 × 1,10 × 0,10','0 6.95 -19.3','a-box'],
+ ['Garde-corps des volées (×2)','0,10 × 1,10 × 6,54, incliné 28°','±7 5.35 -22.15','a-box, rotation x à régler dans l\'inspecteur'],
+ ['Socle de la statue','1,20 × 1,00 × 1,20','0 6.9 -9','a-box'],
+ ['Statue','≈ 0,80 × 2,40 × 0,60','base en 0 7.4 -9','a-entity + cylindres'],
+ ['Tableaux T1 à T6','0,08 × 1,20 × 1,60','±8.96 8 -4 / -9 / -14','a-box + a-plane (toile)'],
+ ['Tableau-passage, ouverture','2,40 × 3,60, cadre 0,20','0 8.2 3.0','a-plane + cadre en 4 boîtes'],
+ ['Couloir « au-delà »','2,40 × 3,60 × 12,00','0 8.2 9.4','a-box side back, brouillard blanc'],
+ ['Visiteur'],
+ ['Rig caméra (spawn)','œil à 1,60','rig 0 0 1.5, caméra 0 1.6 0','a-entity #rig'],
+ ['Déclenchement de la fin','zone de 1,00 m','0 7.4 4.5','composant de distance']
+];
+document.getElementById('comp').innerHTML = C.map(r => r.length === 1 ? `<tr class="grp"><td colspan="4">${r[0]}</td></tr>` : `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td><code>${r[2]}</code></td><td>${r[3]}</td></tr>`).join('');
+
+const cp = document.getElementById('cp'), ok = document.getElementById('cpok');
+cp.addEventListener('click', () => {
+  navigator.clipboard.writeText(document.getElementById('code').textContent).then(() => { ok.textContent = 'Copié.'; }, () => { ok.textContent = 'Copie refusée : sélectionne le code à la main.'; });
+});
+}
+</script>
+</body>
+</html>
