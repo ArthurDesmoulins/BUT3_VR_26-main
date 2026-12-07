@@ -8,8 +8,10 @@
   </head>
   <body>
     <!--
-      Musée — formes simples d'après les plans (unités : mètres)
+      Musée — formes simples, un seul niveau (unités : mètres)
       Origine 0 0 0 = seuil du sas d'entrée, le visiteur regarde vers -z.
+      Salle 1 « hall des fossiles » : x -9..9, z 0..-28, hauteur 7,00
+      Salle 2 « salle de la statue » : en face, x -6..6, z -28.4..-44.4, hauteur 7,00
       Nuancier : brume #B9B3A8 · murs #4A463F · sol #6B665E · lumière #F4EEE0 · accent #D2A85A
     -->
     <a-scene
@@ -28,408 +30,108 @@
 
       <!-- ============ LUMIÈRES ============ -->
       <a-light type="ambient" color="#F4EEE0" intensity="0.6"></a-light>
-      <a-light
-        type="point"
-        color="#F4EEE0"
-        intensity="1.2"
-        distance="14"
-        decay="1"
-        position="0 5.5 -10"
-      ></a-light>
-      <a-light
-        type="point"
-        color="#F4EEE0"
-        intensity="1"
-        distance="12"
-        decay="1"
-        position="0 8 -24"
-      ></a-light>
-      <a-light
-        type="point"
-        color="#F4EEE0"
-        intensity="1.2"
-        distance="12"
-        decay="1"
-        position="0 11.5 -9"
-      ></a-light>
-      <a-light
-        type="point"
-        color="#F4EEE0"
-        intensity="1.5"
-        distance="8"
-        decay="1"
-        position="0 10 1"
-      ></a-light>
+      <a-light type="point" color="#F4EEE0" intensity="1.5" distance="8" decay="1" position="0 3.5 1.5"></a-light>
+      <a-light type="point" color="#F4EEE0" intensity="1.2" distance="14" decay="1" position="0 6 -10"></a-light>
+      <a-light type="point" color="#F4EEE0" intensity="1" distance="10" decay="1" position="0 5 -26"></a-light>
+      <a-light type="point" color="#F4EEE0" intensity="1.2" distance="12" decay="1" position="0 6 -36"></a-light>
+      <a-light type="point" color="#F4EEE0" intensity="1.5" distance="8" decay="1" position="0 5 -46"></a-light>
 
-      <!-- ============ STRUCTURE ============ -->
-      <!-- Sols et planchers -->
-      <a-box
-        id="sol-rdc"
-        width="18"
-        height="0.1"
-        depth="31"
-        position="0 -0.05 -12.5"
-        color="#6B665E"
-      ></a-box>
-      <a-box
-        id="plancher-r1"
-        width="18"
-        height="0.4"
-        depth="19.3"
-        position="0 6.2 -9.65"
-        color="#6B665E"
-      ></a-box>
-      <a-box
-        id="plancher-niche"
-        width="6"
-        height="0.4"
-        depth="3"
-        position="0 6.2 1.5"
-        color="#6B665E"
-      ></a-box>
-      <a-box
-        id="toiture"
-        width="18"
-        height="0.4"
-        depth="31"
-        position="0 12.6 -12.5"
-        color="#4A463F"
-      ></a-box>
+      <!-- ================================================= -->
+      <!-- SALLE 1 : HALL DES FOSSILES (18 × 28, h 7,00)     -->
+      <!-- ================================================= -->
+      <a-box id="sol-hall" width="18" height="0.1" depth="31" position="0 -0.05 -12.5" color="#6B665E"></a-box>
+      <a-box id="plafond-hall" width="18" height="0.4" depth="31.4" position="0 7.2 -12.7" color="#4A463F"></a-box>
 
-      <!-- Murs droits (hauteur totale 12,40) -->
-      <a-box
-        width="0.4"
-        height="12.4"
-        depth="22"
-        position="-9.2 6.2 -14"
-        color="#4A463F"
-      ></a-box>
-      <a-box
-        width="0.4"
-        height="12.4"
-        depth="22"
-        position="9.2 6.2 -14"
-        color="#4A463F"
-      ></a-box>
-      <a-box
-        width="12"
-        height="12.4"
-        depth="0.4"
-        position="0 6.2 -28.2"
-        color="#4A463F"
-      ></a-box>
-      <a-box
-        width="3"
-        height="12.4"
-        depth="0.4"
-        position="-4.5 6.2 0.2"
-        color="#4A463F"
-      ></a-box>
-      <a-box
-        width="3"
-        height="12.4"
-        depth="0.4"
-        position="4.5 6.2 0.2"
-        color="#4A463F"
-      ></a-box>
+      <!-- Murs droits -->
+      <a-box width="0.4" height="7.4" depth="22" position="-9.2 3.7 -14" color="#4A463F"></a-box>
+      <a-box width="0.4" height="7.4" depth="22" position="9.2 3.7 -14" color="#4A463F"></a-box>
+      <a-box width="3" height="7.4" depth="0.4" position="-4.5 3.7 0.2" color="#4A463F"></a-box>
+      <a-box width="3" height="7.4" depth="0.4" position="4.5 3.7 0.2" color="#4A463F"></a-box>
+
+      <!-- Mur sud avec la porte vers la salle 2 (ouverture 3,00 × 4,00) -->
+      <a-box width="4.5" height="7.4" depth="0.4" position="-3.75 3.7 -28.2" color="#4A463F"></a-box>
+      <a-box width="4.5" height="7.4" depth="0.4" position="3.75 3.7 -28.2" color="#4A463F"></a-box>
+      <a-box width="3" height="3.4" depth="0.4" position="0 5.7 -28.2" color="#4A463F"></a-box>
 
       <!-- Angles arrondis (rayon 3) -->
-      <a-cylinder
-        radius="3"
-        height="12.4"
-        open-ended="true"
-        theta-start="270"
-        theta-length="90"
-        position="-6 6.2 -3"
-        material="color: #4A463F; side: double"
-      ></a-cylinder>
-      <a-cylinder
-        radius="3"
-        height="12.4"
-        open-ended="true"
-        theta-start="0"
-        theta-length="90"
-        position="6 6.2 -3"
-        material="color: #4A463F; side: double"
-      ></a-cylinder>
-      <a-cylinder
-        radius="3"
-        height="12.4"
-        open-ended="true"
-        theta-start="180"
-        theta-length="90"
-        position="-6 6.2 -25"
-        material="color: #4A463F; side: double"
-      ></a-cylinder>
-      <a-cylinder
-        radius="3"
-        height="12.4"
-        open-ended="true"
-        theta-start="90"
-        theta-length="90"
-        position="6 6.2 -25"
-        material="color: #4A463F; side: double"
-      ></a-cylinder>
+      <a-cylinder radius="3" height="7.4" open-ended="true" theta-start="270" theta-length="90" position="-6 3.7 -3" material="color: #4A463F; side: double"></a-cylinder>
+      <a-cylinder radius="3" height="7.4" open-ended="true" theta-start="0" theta-length="90" position="6 3.7 -3" material="color: #4A463F; side: double"></a-cylinder>
+      <a-cylinder radius="3" height="7.4" open-ended="true" theta-start="180" theta-length="90" position="-6 3.7 -25" material="color: #4A463F; side: double"></a-cylinder>
+      <a-cylinder radius="3" height="7.4" open-ended="true" theta-start="90" theta-length="90" position="6 3.7 -25" material="color: #4A463F; side: double"></a-cylinder>
 
-      <!-- Sas d'entrée (RDC) et niche (R+1) -->
-      <a-box
-        width="0.4"
-        height="12.4"
-        depth="3"
-        position="-3.2 6.2 1.5"
-        color="#4A463F"
-      ></a-box>
-      <a-box
-        width="0.4"
-        height="12.4"
-        depth="3"
-        position="3.2 6.2 1.5"
-        color="#4A463F"
-      ></a-box>
-      <a-box
-        width="6.8"
-        height="6.4"
-        depth="0.4"
-        position="0 3.2 3.2"
-        color="#4A463F"
-      ></a-box>
-      <a-box
-        width="6"
-        height="0.3"
-        depth="3"
-        position="0 4.15 1.5"
-        color="#4A463F"
-      ></a-box>
-      <a-box
-        width="6"
-        height="2"
-        depth="0.4"
-        position="0 5 0.2"
-        color="#4A463F"
-      ></a-box>
-      <a-box
-        width="1.8"
-        height="6"
-        depth="0.4"
-        position="-2.1 9.4 3.2"
-        color="#4A463F"
-      ></a-box>
-      <a-box
-        width="1.8"
-        height="6"
-        depth="0.4"
-        position="2.1 9.4 3.2"
-        color="#4A463F"
-      ></a-box>
-      <a-box
-        width="2.4"
-        height="2.4"
-        depth="0.4"
-        position="0 11.2 3.2"
-        color="#4A463F"
-      ></a-box>
+      <!-- Sas d'entrée (6 × 3, plafond bas à 4,00) -->
+      <a-box width="0.4" height="7.4" depth="3" position="-3.2 3.7 1.5" color="#4A463F"></a-box>
+      <a-box width="0.4" height="7.4" depth="3" position="3.2 3.7 1.5" color="#4A463F"></a-box>
+      <a-box width="6.8" height="7.4" depth="0.4" position="0 3.7 3.2" color="#4A463F"></a-box>
+      <a-box width="6" height="0.3" depth="3" position="0 4.15 1.5" color="#4A463F"></a-box>
+      <a-box width="6" height="3" depth="0.4" position="0 5.5 0.2" color="#4A463F"></a-box>
 
-      <!-- ============ REZ-DE-CHAUSSÉE ============ -->
       <!-- Colonnes Ø 0,80 -->
-      <a-cylinder
-        radius="0.4"
-        height="6"
-        position="-5 3 -5"
-        color="#4A463F"
-      ></a-cylinder>
-      <a-cylinder
-        radius="0.4"
-        height="6"
-        position="5 3 -5"
-        color="#4A463F"
-      ></a-cylinder>
-      <a-cylinder
-        radius="0.4"
-        height="6"
-        position="-5 3 -9"
-        color="#4A463F"
-      ></a-cylinder>
-      <a-cylinder
-        radius="0.4"
-        height="6"
-        position="5 3 -9"
-        color="#4A463F"
-      ></a-cylinder>
-      <a-cylinder
-        radius="0.4"
-        height="6"
-        position="-5 3 -13"
-        color="#4A463F"
-      ></a-cylinder>
-      <a-cylinder
-        radius="0.4"
-        height="6"
-        position="5 3 -13"
-        color="#4A463F"
-      ></a-cylinder>
+      <a-cylinder radius="0.4" height="7" position="-5 3.5 -5" color="#4A463F"></a-cylinder>
+      <a-cylinder radius="0.4" height="7" position="5 3.5 -5" color="#4A463F"></a-cylinder>
+      <a-cylinder radius="0.4" height="7" position="-5 3.5 -9" color="#4A463F"></a-cylinder>
+      <a-cylinder radius="0.4" height="7" position="5 3.5 -9" color="#4A463F"></a-cylinder>
+      <a-cylinder radius="0.4" height="7" position="-5 3.5 -13" color="#4A463F"></a-cylinder>
+      <a-cylinder radius="0.4" height="7" position="5 3.5 -13" color="#4A463F"></a-cylinder>
 
       <!-- Podium + dinosaure (bloc provisoire) -->
-      <a-box
-        id="podium"
-        width="2.4"
-        height="0.5"
-        depth="6"
-        position="0 0.25 -10"
-        color="#4A463F"
-      ></a-box>
-      <a-box
-        id="dinosaure"
-        width="1.6"
-        height="3.4"
-        depth="5.6"
-        position="0 2.2 -10"
-        color="#D9D2C4"
-      ></a-box>
+      <a-box id="podium" width="2.4" height="0.5" depth="6" position="0 0.25 -10" color="#4A463F"></a-box>
+      <a-box id="dinosaure" width="1.6" height="3.4" depth="5.6" position="0 2.2 -10" color="#D9D2C4"></a-box>
 
-      <!-- Escalier impérial : murs d'échiffre, palier, marches (créées par le composant "escalier" dans src/main.js) -->
+      <!-- Escaliers décoratifs, un de chaque côté : 19 marches (composant "escalier" dans src/main.js)
+           qui montent vers le mur sud jusqu'à un petit palier à +3,20 -->
+      <a-entity id="escaliers" escalier="couleur: #5A564F"></a-entity>
+      <a-box id="palier-ouest" width="2" height="3.2" depth="3" position="-8 1.6 -26.5" color="#5A564F"></a-box>
+      <a-box id="palier-est" width="2" height="3.2" depth="3" position="8 1.6 -26.5" color="#5A564F"></a-box>
 
-      <a-box
-        id="palier"
-        width="18"
-        height="3.2"
-        depth="3"
-        position="0 1.6 -26.5"
-        color="#5A564F"
-      ></a-box>
-      <a-entity id="escalier" escalier="couleur: #5A564F"></a-entity>
+      <!-- Cordons de musée au pied des escaliers (on ne monte pas) -->
+      <a-cylinder radius="0.05" height="1" position="-8.9 0.5 -19" color="#4A463F"></a-cylinder>
+      <a-cylinder radius="0.05" height="1" position="-7.1 0.5 -19" color="#4A463F"></a-cylinder>
+      <a-box width="1.8" height="0.04" depth="0.04" position="-8 0.85 -19" color="#4A463F"></a-box>
+      <a-cylinder radius="0.05" height="1" position="7.1 0.5 -19" color="#4A463F"></a-cylinder>
+      <a-cylinder radius="0.05" height="1" position="8.9 0.5 -19" color="#4A463F"></a-cylinder>
+      <a-box width="1.8" height="0.04" depth="0.04" position="8 0.85 -19" color="#4A463F"></a-box>
+      <!-- barrières invisibles qui bloquent le passage sous les cordons -->
+      <a-box width="2" height="1" depth="0.1" position="-8 0.5 -19" material="opacity: 0; transparent: true"></a-box>
+      <a-box width="2" height="1" depth="0.1" position="8 0.5 -19" material="opacity: 0; transparent: true"></a-box>
 
-      <!-- ============ PREMIER ÉTAGE (+6,40) ============ -->
-      <!-- Garde-corps -->
-      <a-box
-        width="14"
-        height="1.1"
-        depth="0.1"
-        position="0 6.95 -19.3"
-        color="#4A463F"
-      ></a-box>
-      <a-box
-        width="0.1"
-        height="1.1"
-        depth="6.54"
-        position="-7 5.35 -22.15"
-        rotation="-28.07 0 0"
-        color="#4A463F"
-      ></a-box>
-      <a-box
-        width="0.1"
-        height="1.1"
-        depth="6.54"
-        position="7 5.35 -22.15"
-        rotation="-28.07 0 0"
-        color="#4A463F"
-      ></a-box>
+      <!-- ================================================= -->
+      <!-- SALLE 2 : SALLE DE LA STATUE (12 × 16, h 7,00)    -->
+      <!-- ================================================= -->
+      <a-box id="sol-salle2" width="12" height="0.1" depth="19.4" position="0 -0.05 -37.7" color="#6B665E"></a-box>
+      <a-box id="plafond-salle2" width="12.8" height="0.4" depth="19.6" position="0 7.2 -37.8" color="#4A463F"></a-box>
 
-      <!-- Statue (bloc provisoire) sur son socle -->
-      <a-box
-        id="socle"
-        width="1.2"
-        height="1"
-        depth="1.2"
-        position="0 6.9 -9"
-        color="#4A463F"
-      ></a-box>
-      <a-box
-        id="statue"
-        width="0.8"
-        height="2.4"
-        depth="0.6"
-        position="0 8.6 -9"
-        color="#D9D2C4"
-      ></a-box>
+      <!-- Murs latéraux et mur sud (de part et d'autre de la niche) -->
+      <a-box width="0.4" height="7.4" depth="16.6" position="-6.2 3.7 -36.3" color="#4A463F"></a-box>
+      <a-box width="0.4" height="7.4" depth="16.6" position="6.2 3.7 -36.3" color="#4A463F"></a-box>
+      <a-box width="3" height="7.4" depth="0.4" position="-4.5 3.7 -44.6" color="#4A463F"></a-box>
+      <a-box width="3" height="7.4" depth="0.4" position="4.5 3.7 -44.6" color="#4A463F"></a-box>
+
+      <!-- Statue (bloc provisoire) sur son socle, face à l'entrée -->
+      <a-box id="socle" width="1.2" height="1" depth="1.2" position="0 0.5 -36" color="#4A463F"></a-box>
+      <a-box id="statue" width="0.8" height="2.4" depth="0.6" position="0 2.2 -36" color="#D9D2C4"></a-box>
 
       <!-- Tableaux T1–T6 (1,60 × 1,20, centre à 1,60 m du sol) -->
-      <a-box
-        id="T1"
-        width="0.08"
-        height="1.2"
-        depth="1.6"
-        position="-8.96 8 -4"
-        color="#8D877C"
-      ></a-box>
-      <a-box
-        id="T2"
-        width="0.08"
-        height="1.2"
-        depth="1.6"
-        position="-8.96 8 -9"
-        color="#8D877C"
-      ></a-box>
-      <a-box
-        id="T3"
-        width="0.08"
-        height="1.2"
-        depth="1.6"
-        position="-8.96 8 -14"
-        color="#8D877C"
-      ></a-box>
-      <a-box
-        id="T4"
-        width="0.08"
-        height="1.2"
-        depth="1.6"
-        position="8.96 8 -4"
-        color="#8D877C"
-      ></a-box>
-      <a-box
-        id="T5"
-        width="0.08"
-        height="1.2"
-        depth="1.6"
-        position="8.96 8 -9"
-        color="#8D877C"
-      ></a-box>
-      <a-box
-        id="T6"
-        width="0.08"
-        height="1.2"
-        depth="1.6"
-        position="8.96 8 -14"
-        color="#8D877C"
-      ></a-box>
+      <a-box id="T1" width="0.08" height="1.2" depth="1.6" position="-5.96 1.6 -31" color="#8D877C"></a-box>
+      <a-box id="T2" width="0.08" height="1.2" depth="1.6" position="-5.96 1.6 -36" color="#8D877C"></a-box>
+      <a-box id="T3" width="0.08" height="1.2" depth="1.6" position="-5.96 1.6 -41" color="#8D877C"></a-box>
+      <a-box id="T4" width="0.08" height="1.2" depth="1.6" position="5.96 1.6 -31" color="#8D877C"></a-box>
+      <a-box id="T5" width="0.08" height="1.2" depth="1.6" position="5.96 1.6 -36" color="#8D877C"></a-box>
+      <a-box id="T6" width="0.08" height="1.2" depth="1.6" position="5.96 1.6 -41" color="#8D877C"></a-box>
 
-      <!-- Tableau-passage dans la niche : cadre, toile, couloir "au-delà" -->
-      <a-box
-        width="0.2"
-        height="3.8"
-        depth="0.2"
-        position="-1.3 8.3 2.9"
-        color="#D2A85A"
-      ></a-box>
-      <a-box
-        width="0.2"
-        height="3.8"
-        depth="0.2"
-        position="1.3 8.3 2.9"
-        color="#D2A85A"
-      ></a-box>
-      <a-box
-        width="2.8"
-        height="0.2"
-        depth="0.2"
-        position="0 10.1 2.9"
-        color="#D2A85A"
-      ></a-box>
-      <a-plane
-        id="toile-passage"
-        width="2.4"
-        height="3.6"
-        position="0 8.2 3.2"
-        rotation="0 0 0"
-        color="#8D877C"
-      ></a-plane>
-      <a-box
-        id="au-dela"
-        width="2.4"
-        height="3.6"
-        depth="12"
-        position="0 8.2 9.4"
-        material="color: #F4EEE0; side: back"
-      ></a-box>
+      <!-- Niche (6 × 3) avec le tableau-passage au fond -->
+      <a-box width="0.4" height="7.4" depth="3" position="-3.2 3.7 -45.9" color="#4A463F"></a-box>
+      <a-box width="0.4" height="7.4" depth="3" position="3.2 3.7 -45.9" color="#4A463F"></a-box>
+      <a-box width="1.8" height="7.4" depth="0.4" position="-2.1 3.7 -47.6" color="#4A463F"></a-box>
+      <a-box width="1.8" height="7.4" depth="0.4" position="2.1 3.7 -47.6" color="#4A463F"></a-box>
+      <a-box width="2.4" height="3.8" depth="0.4" position="0 5.5 -47.6" color="#4A463F"></a-box>
+
+      <!-- Tableau-passage : cadre doré, toile, couloir "au-delà" -->
+      <a-box class="traversable" width="0.2" height="3.8" depth="0.2" position="-1.3 1.9 -47.3" color="#D2A85A"></a-box>
+      <a-box class="traversable" width="0.2" height="3.8" depth="0.2" position="1.3 1.9 -47.3" color="#D2A85A"></a-box>
+      <a-box width="2.8" height="0.2" depth="0.2" position="0 3.7 -47.3" color="#D2A85A"></a-box>
+      <a-plane id="toile-passage" width="2.4" height="3.6" position="0 1.8 -47.6" color="#8D877C"></a-plane>
+      <a-box id="au-dela" width="2.4" height="3.6" depth="12" position="0 1.8 -53.8" material="color: #F4EEE0; side: back"></a-box>
     </a-scene>
   </body>
 </html>

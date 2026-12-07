@@ -1,0 +1,61 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #0c0d10;
+}
+
+/* Écran d'entrée : titre du lieu + déblocage de l'audio */
+#entree {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-content: center;
+  gap: 28px;
+  text-align: center;
+  background: #b9b3a8;
+  color: #2e2b27;
+  font-family: system-ui, sans-serif;
+  transition: opacity 2s ease;
+}
+#entree h1 {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(32px, 6vw, 64px);
+  letter-spacing: 0.04em;
+}
+#entree button {
+  justify-self: center;
+  min-height: 48px;
+  padding: 0 32px;
+  font: inherit;
+  font-size: 18px;
+  color: #2e2b27;
+  background: transparent;
+  border: 1px solid #2e2b27;
+  border-radius: 24px;
+  cursor: pointer;
+}
+#entree button:hover,
+#entree button:focus-visible {
+  background: #f4eee0;
+}
+#entree.cache {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Fondu au blanc de la fin */
+#fin {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  background: #f4eee0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 6s ease 2s;
+}
+#fin.visible {
+  opacity: 1;
+}
