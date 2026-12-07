@@ -1,4 +1,4 @@
 import { defineConfig } from "vite";
 
-// base relative : fonctionne sur GitHub Pages sans connaître le nom du dépôt
-export default defineConfig({ base: "/BUT3_BURTON/" });
+// base : nom du dépôt GitHub (site publié sur https://<user>.github.io/BUT3_VR_26-main/)
+export default defineConfig({ base: "/BUT3_VR_26-main/" });
