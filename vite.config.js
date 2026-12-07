@@ -1,4 +1,8 @@
 import { defineConfig } from "vite";
 
-// base : nom du dépôt GitHub (site publié sur https://<user>.github.io/BUT3_VR_26-main/)
-export default defineConfig({ base: "/BUT3_VR_26-main/" });
+// base : préfixe des chemins du site. Sur GitHub Pages, le site est publié sous
+// https://identifiant.github.io/nom-du-depot/ : base doit donc valoir "/nom-du-depot/"
+// (avec les deux « / »). Une valeur incorrecte donne une page blanche en production.
+export default defineConfig({
+  base: "/<REPO_NAME>/", // remplacez <REPO_NAME> par le nom exact de votre dépôt
+});
