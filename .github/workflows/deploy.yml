@@ -2,19 +2,18 @@ name: Deploy
 on:
   push:
     branches: [main] # se déclenche à chaque push sur main
+  workflow_dispatch: # bouton « Run workflow » dans l'onglet Actions pour relancer à la main
 permissions:
   contents: read # lire le code
   pages: write # publier sur Pages
   id-token: write # authentification du déploiement
 concurrency:
   group: pages
-  cancel-in-progress: true # un nouveau déploiement annule l’ancien
+  cancel-in-progress: false # on laisse finir un déploiement en cours (évite un site à moitié publié)
 jobs:
-  deploy:
+  # 1) construire le site et l'envoyer comme paquet "github-pages"
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4 # récupère le dépôt
       - uses: actions/setup-node@v4 # installe Node
@@ -26,5 +25,15 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist # ce dossier sera publié
+
+  # 2) publier, dans un job séparé : il ne démarre qu'une fois le paquet bien enregistré
+  #    (dans un seul job, la publication cherchait parfois le paquet trop tôt et échouait)
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
