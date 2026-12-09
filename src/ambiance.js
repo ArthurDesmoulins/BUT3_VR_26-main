@@ -1,8 +1,9 @@
 // src/ambiance.js — tout le son de la scène, synthétisé avec la Web Audio API (aucun fichier).
 //  - musique de fond très légère et un peu inquiétante (nappe grave, accords flous, cloches lointaines, vent)
 //  - gros bruit quand le projecteur s'allume (coup sec + choc grave + résonance métallique)
-// Le navigateur bloque le son tant que le visiteur n'a pas cliqué / touché / appuyé sur une touche :
-// la musique démarre donc au premier geste (le clic sur « VR » suffit).
+// Le navigateur bloque le son tant que le visiteur n'a pas fait un vrai geste (clic, touche) :
+// l'écran d'entrée (#entree dans index.html) sert à ça, la musique part dès le clic sur « Entrer ».
+// Ensuite, au moindre geste (clic, gâchette en VR, entrée en VR), on relance le son s'il a été coupé.
 
 let ctx = null;
 let sec = null; // sortie directe
@@ -12,12 +13,13 @@ let musique = null; // volume général de la musique
 // ---------------------------------------------------------------------------
 // Mise en route
 // ---------------------------------------------------------------------------
-function demarrer() {
+export function demarrer() {
   if (ctx) {
-    if (ctx.state === "suspended") ctx.resume();
+    if (ctx.state !== "running") ctx.resume().catch(() => {});
     return;
   }
   ctx = new AudioContext();
+  ctx.resume().catch(() => {});
 
   // limiteur final : le bruit du projecteur est fort mais ne sature pas
   const limiteur = ctx.createDynamicsCompressor();
@@ -43,8 +45,30 @@ function demarrer() {
 
   lancerMusique();
 }
-["pointerdown", "keydown", "touchstart"].forEach((e) => window.addEventListener(e, demarrer));
-document.addEventListener("enter-vr", demarrer, true);
+// tous les gestes que le navigateur accepte pour débloquer le son (click et touchend surtout :
+// pointerdown / touchstart ne comptent pas sur écran tactile ni au casque)
+["click", "pointerup", "touchend", "mousedown", "keydown"].forEach((e) =>
+  window.addEventListener(e, demarrer, true),
+);
+// en VR il n'y a plus d'événements de page : on relance le son à l'entrée en VR
+// et à chaque appui sur la gâchette / pincement des doigts
+document.addEventListener(
+  "enter-vr",
+  (e) => {
+    demarrer();
+    const session = e.target.xrSession || (e.target.renderer && e.target.renderer.xr.getSession());
+    if (session && !session.__sonBranche) {
+      session.__sonBranche = true;
+      session.addEventListener("select", demarrer);
+      session.addEventListener("squeeze", demarrer);
+    }
+  },
+  true,
+);
+// si le casque coupe le son (menu système, mise en veille), on le relance au retour
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && ctx) ctx.resume().catch(() => {});
+});
 
 // petite aide : brancher un nœud en sec + réverbération
 function sortie(noeud, humide = 0.5) {
@@ -69,7 +93,7 @@ function lancerMusique() {
   const t = ctx.currentTime;
   musique = ctx.createGain();
   musique.gain.setValueAtTime(0, t);
-  musique.gain.linearRampToValueAtTime(1, t + 8); // arrive doucement
+  musique.gain.linearRampToValueAtTime(1, t + 2.5); // présente presque tout de suite
   sortie(musique, 0.7);
 
   // 1) nappe grave : La et Si bémol presque collés (demi-ton = malaise), qui « respire » lentement
@@ -181,7 +205,16 @@ function lancerMusique() {
 // la musique se coupe net puis revient lentement. Le bourdonnement de la lampe reste ensuite.
 // ---------------------------------------------------------------------------
 export function sonProjecteur() {
-  if (!ctx) return;
+  if (!ctx) demarrer();
+  // si le son est encore bloqué, on attend qu'il reparte avant de jouer (sinon le bruit est perdu)
+  if (ctx.state !== "running") {
+    ctx.resume().then(jouerProjecteur, () => {});
+    return;
+  }
+  jouerProjecteur();
+}
+
+function jouerProjecteur() {
   const t = ctx.currentTime;
 
   // silence brutal de la musique, retour en 10 s
@@ -245,3 +278,19 @@ export function sonProjecteur() {
   sortie(gh, 0.3);
   hum.start(t);
 }
+
+// ---------------------------------------------------------------------------
+// Écran d'entrée : un clic sur « Entrer » débloque le son à coup sûr et lance la musique,
+// puis l'écran s'efface dans la brume.
+// ---------------------------------------------------------------------------
+const entree = document.querySelector("#entree");
+if (entree) {
+  entree.querySelector("button").addEventListener("click", () => {
+    demarrer();
+    entree.classList.add("parti");
+    setTimeout(() => entree.remove(), 1600);
+  });
+}
+
+// pour vérifier dans la console : (await import("/BUT3_VR_26-main/src/ambiance.js")).etatSon()
+export const etatSon = () => (ctx ? ctx.state : "pas démarré");

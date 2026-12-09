@@ -4,3 +4,35 @@ body {
   height: 100%;
   background: #0c0d10;
 }
+
+/* Écran d'entrée : couleur de la brume, un seul bouton (il débloque le son) */
+#entree {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: #b9b3a8;
+  transition: opacity 1.5s ease;
+}
+#entree.parti {
+  opacity: 0;
+  pointer-events: none;
+}
+#entree button {
+  font: 500 1.1rem/1 system-ui, sans-serif;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #f4eee0;
+  background: #4a463f;
+  border: 0;
+  border-radius: 999px;
+  padding: 1.1em 2.6em 1.1em 2.9em;
+  cursor: pointer;
+}
+#entree button:hover,
+#entree button:focus-visible {
+  background: #2e2b27;
+  outline: 2px solid #d2a85a;
+  outline-offset: 4px;
+}
