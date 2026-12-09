@@ -67,7 +67,7 @@ AFRAME.registerComponent("garder-squelette", {
 });
 
 // ---------------------------------------------------------------------------
-// projecteur-toucher : quand la tête ou une main du visiteur touche le squelette
+// projecteur-toucher : quand le visiteur tend la main au-dessus du socle, vers le squelette
 // (ou un clic de souris dessus, sur ordinateur), le projecteur s'allume d'un coup au-dessus.
 // projecteur-toucher="projecteur: #projecteur; lumiere: #lumiere-projecteur; intensite: 6"
 // ---------------------------------------------------------------------------
@@ -84,7 +84,7 @@ AFRAME.registerComponent("projecteur-toucher", {
     this.fait = false;
     this.p = new THREE.Vector3();
     // zone de toucher : au-dessus du socle (on ne peut pas monter dessus, il faut tendre la main
-    // ou se pencher par-dessus), du haut du socle jusqu'au sommet du squelette
+    // par-dessus le bord), du haut du socle jusqu'au sommet du squelette
     this.el.addEventListener("squelette-pret", () => {
       const tout = new THREE.Box3().setFromObject(this.el.object3D);
       const socle = new THREE.Box3();
@@ -117,20 +117,28 @@ AFRAME.registerComponent("projecteur-toucher", {
     setTimeout(() => etat(true), 160);
     this.el.emit("projecteur-allume");
   },
-  touche(obj) {
-    if (!obj) return false;
-    obj.getWorldPosition(this.p);
-    return this.boite.containsPoint(this.p);
+  // position du bout de la main : pour une main suivie (sans manette), l'os du bout de l'index ;
+  // pour une manette, la position de la manette
+  boutDeMain(main) {
+    const suivi = main.components["hand-tracking-controls"];
+    if (suivi) {
+      if (!main.__indexTip) {
+        const mesh = main.getObject3D("mesh");
+        if (mesh) mesh.traverse((o) => o.isBone && o.name.endsWith("index-finger-tip") && (main.__indexTip = o));
+      }
+      if (!main.__indexTip || (suivi.hasPoses === false)) return null;
+      return main.__indexTip.getWorldPosition(this.p);
+    }
+    const manette = main.components["tracked-controls"];
+    if (!manette || !manette.controller) return null; // manette absente : on ignore
+    return main.object3D.getWorldPosition(this.p);
   },
   tick() {
     if (this.fait || !this.boite) return;
-    const scene = this.el.sceneEl;
-    if (this.touche(scene.camera && scene.camera.el && scene.camera.el.object3D)) return this.allumer();
-    for (const main of scene.querySelectorAll("[hand-controls], [hand-tracking-controls]")) {
-      const suivi = main.components["hand-tracking-controls"];
-      if (suivi && suivi.indexTipPosition && suivi.hasPoses) {
-        if (this.boite.containsPoint(suivi.indexTipPosition)) return this.allumer();
-      } else if (this.touche(main.object3D)) return this.allumer();
+    // seules les mains comptent : il faut tendre la main au-dessus du socle, vers le squelette
+    for (const main of this.el.sceneEl.querySelectorAll("[hand-controls], [hand-tracking-controls]")) {
+      const p = this.boutDeMain(main);
+      if (p && this.boite.containsPoint(p)) return this.allumer();
     }
   },
 });
