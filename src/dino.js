@@ -1,6 +1,6 @@
 // src/dino.js — le squelette tiré du musée 3D (public/models/entryway.glb) et le projecteur surprise
 import AFRAME from "aframe";
-import { sonProjecteur } from "./ambiance.js";
+import { sonProjecteur, inquieter } from "./ambiance.js";
 
 const THREE = AFRAME.THREE;
 
@@ -319,6 +319,10 @@ AFRAME.registerComponent("regard-cou", {
     this.t += dt;
     const t = this.t - this.data.delai;
     if (t <= 0) return;
+    if (!this.musiqueInquiete) {
+      this.musiqueInquiete = true;
+      inquieter(); // la tête commence à tourner : la musique se dérègle
+    }
     const T = this.tmp;
 
     // yeux : s'allument progressivement en ~2,5 s, avec un léger vacillement

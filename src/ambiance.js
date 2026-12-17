@@ -1,5 +1,6 @@
 // src/ambiance.js — tout le son de la scène, synthétisé avec la Web Audio API (aucun fichier).
-//  - musique de fond très légère et un peu inquiétante (nappe grave, accords flous, cloches lointaines, vent)
+//  - musique de fond très légère (nappe grave, accords flous, cloches lointaines, vent, petite mélodie
+//    de boîte à musique) qui devient inquiétante quand le squelette nous regarde (inquieter())
 //  - gros bruit quand le projecteur s'allume (coup sec + choc grave + résonance métallique)
 // Le navigateur bloque le son tant que le visiteur n'a pas fait un vrai geste (clic, touche) :
 // l'écran d'entrée (#entree dans index.html) sert à ça, la musique part dès le clic sur « Entrer ».
@@ -198,6 +199,128 @@ function lancerMusique() {
     setTimeout(cloche, 14000 + Math.random() * 14000);
   };
   setTimeout(cloche, 9000);
+
+  // 5) petite mélodie de boîte à musique, douce et un peu mélancolique (gamme pentatonique de La
+  //    mineur, notes au hasard mais proches les unes des autres). Quand le squelette nous regarde,
+  //    elle se déforme peu à peu : notes fausses, gamme dissonante, tempo qui ralentit, notes graves.
+  const calme = [440, 523.3, 587.3, 659.3, 784, 880]; // La Do Ré Mi Sol La
+  const tendu = [440, 466.2, 523.3, 622.3, 659.3, 740]; // La Si♭ Do Mi♭ Mi Fa♯ (demi-tons, triton)
+  let degre = 2;
+  let prochaine = ctx.currentTime + 3;
+  const note = (t0, f, volume, desaccord, vibrato) => {
+    const o = ctx.createOscillator();
+    o.type = "sine";
+    o.frequency.value = f;
+    o.detune.value = desaccord;
+    const o3 = ctx.createOscillator(); // petit partiel aigu : timbre de lame métallique
+    o3.type = "sine";
+    o3.frequency.value = f * 3;
+    o3.detune.value = desaccord;
+    if (vibrato > 0) {
+      // bande magnétique qui « pleure » : la hauteur ondule
+      const lfo = ctx.createOscillator();
+      lfo.frequency.value = 3 + Math.random() * 2;
+      const amp = ctx.createGain();
+      amp.gain.value = vibrato;
+      lfo.connect(amp);
+      amp.connect(o.detune);
+      amp.connect(o3.detune);
+      lfo.start(t0);
+      lfo.stop(t0 + 3.5);
+    }
+    const e = ctx.createGain();
+    e.gain.setValueAtTime(0, t0);
+    e.gain.linearRampToValueAtTime(volume, t0 + 0.008);
+    e.gain.exponentialRampToValueAtTime(0.0001, t0 + 3.2);
+    const e3 = ctx.createGain();
+    e3.gain.value = 0.18;
+    o.connect(e);
+    o3.connect(e3).connect(e);
+    e.connect(musique);
+    [o, o3].forEach((x) => {
+      x.start(t0);
+      x.stop(t0 + 3.5);
+    });
+  };
+  const melodie = () => {
+    if (!ctx) return;
+    // on programme les notes un peu à l'avance (plus régulier qu'un setTimeout seul)
+    while (prochaine < ctx.currentTime + 0.5) {
+      const k = tension();
+      const pas = [-2, -1, -1, 0, 1, 1, 2][Math.floor(Math.random() * 7)];
+      degre = Math.max(0, Math.min(5, degre + pas));
+      if (Math.random() > 0.15 + 0.15 * k) {
+        // silence de temps en temps (de plus en plus souvent)
+        const gamme = Math.random() < k ? tendu : calme;
+        const desaccord = -k * (10 + Math.random() * 30); // de plus en plus faux, vers le bas
+        note(prochaine, gamme[degre], 0.022, desaccord, k * 25);
+        // en mode tendu : la même note doublée deux octaves plus bas, sourde
+        if (k > 0.3 && Math.random() < k * 0.6) note(prochaine, gamme[degre] / 4, 0.03 * k, desaccord, k * 15);
+      }
+      prochaine += (0.85 + Math.random() * 0.25) * (1 + 0.7 * tension()); // ralentit
+    }
+    setTimeout(melodie, 200);
+  };
+  melodie();
+}
+
+// ---------------------------------------------------------------------------
+// Inquiétude : appelée quand le squelette se met à nous regarder. La tension monte de 0 à 1
+// en 12 s : la mélodie se dérègle, une nappe aiguë dissonante et un battement grave et lent
+// apparaissent. Elle reste à 1 ensuite (jusqu'au rechargement de la page).
+// ---------------------------------------------------------------------------
+let debutTension = null;
+const DUREE_TENSION = 12;
+function tension() {
+  if (debutTension === null || !ctx) return 0;
+  return Math.min(Math.max((ctx.currentTime - debutTension) / DUREE_TENSION, 0), 1);
+}
+
+export function inquieter() {
+  if (!ctx || debutTension !== null) return;
+  const t = ctx.currentTime;
+  debutTension = t;
+
+  // nappe aiguë : Ré♯ et Mi collés (seconde mineure), qui tremble
+  const nappe = ctx.createGain();
+  nappe.gain.setValueAtTime(0, t);
+  nappe.gain.linearRampToValueAtTime(0.009, t + DUREE_TENSION);
+  const trem = ctx.createOscillator();
+  trem.frequency.value = 0.4;
+  const tremAmp = ctx.createGain();
+  tremAmp.gain.value = 0.004;
+  trem.connect(tremAmp).connect(nappe.gain);
+  trem.start(t);
+  nappe.connect(musique);
+  [1244.5, 1318.5, 932.3].forEach((f, i) => {
+    const o = ctx.createOscillator();
+    o.type = "sine";
+    o.frequency.value = f;
+    o.detune.value = i * 7;
+    o.connect(nappe);
+    o.start(t);
+  });
+
+  // battement grave et lent, comme un cœur très loin (sourd, jamais brusque)
+  const battement = () => {
+    if (!ctx) return;
+    const k = tension();
+    const t0 = ctx.currentTime + 0.05;
+    [0, 0.32].forEach((dt, i) => {
+      const o = ctx.createOscillator();
+      o.frequency.setValueAtTime(58, t0 + dt);
+      o.frequency.exponentialRampToValueAtTime(38, t0 + dt + 0.4);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, t0 + dt);
+      g.gain.linearRampToValueAtTime(0.12 * k * (i ? 0.6 : 1), t0 + dt + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dt + 0.6);
+      o.connect(g).connect(musique);
+      o.start(t0 + dt);
+      o.stop(t0 + dt + 0.7);
+    });
+    setTimeout(battement, 2400);
+  };
+  battement();
 }
 
 // ---------------------------------------------------------------------------
