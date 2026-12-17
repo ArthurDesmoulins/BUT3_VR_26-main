@@ -28,8 +28,8 @@
         <a-asset-item id="musee-glb" src="models/entryway.glb"></a-asset-item>
       </a-assets>
 
-      <!-- ============ VISITEUR (2,30 m du socle, ~3 pas du squelette : un pas vers lui allume la lumière) ============ -->
-      <a-entity id="rig" position="0 0 -6.8">
+      <!-- ============ VISITEUR (2,60 m du socle : il faut avancer d'un bon pas, ~0,9 m, pour allumer la lumière) ============ -->
+      <a-entity id="rig" position="0 0 -6.5">
         <a-camera position="0 1.6 0"></a-camera>
         <!-- mains : manettes ou suivi des mains, pour toucher le squelette -->
         <a-entity hand-controls="hand: left"></a-entity>
@@ -98,7 +98,8 @@
            Composants dans src/dino.js -->
       <a-box id="socle" width="4.4" height="1.05" depth="1.8" position="0.3 0.525 -10" color="#4A463F"></a-box>
       <a-entity id="dino" position="0.375 0.7 -10" rotation="0 40.5 0" scale="3.5 3.5 3.5"
-        projecteur-toucher="projecteur: #projecteur; lumiere: #lumiere-projecteur; intensite: 7; socle: #socle">
+        projecteur-toucher="projecteur: #projecteur; lumiere: #lumiere-projecteur; intensite: 7; socle: #socle"
+        regard-cou>
         <a-entity class="touchable" gltf-model="#musee-glb" garder-squelette="socle: false"></a-entity>
       </a-entity>
 
