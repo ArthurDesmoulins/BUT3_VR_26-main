@@ -67,8 +67,8 @@ AFRAME.registerComponent("garder-squelette", {
 });
 
 // ---------------------------------------------------------------------------
-// projecteur-toucher : quand le visiteur tend la main au-dessus du socle, vers le squelette
-// (ou un clic de souris dessus, sur ordinateur), le projecteur s'allume d'un coup au-dessus.
+// projecteur-toucher : quand le visiteur fait un pas vers le squelette, ou tend la main au-dessus
+// du socle (ou un clic de souris dessus, sur ordinateur), le projecteur s'allume d'un coup au-dessus.
 // projecteur-toucher="projecteur: #projecteur; lumiere: #lumiere-projecteur; intensite: 6"
 // ---------------------------------------------------------------------------
 AFRAME.registerComponent("projecteur-toucher", {
@@ -78,6 +78,9 @@ AFRAME.registerComponent("projecteur-toucher", {
     intensite: { default: 6 },
     socle: { type: "selector" }, // socle en a-box (sinon : celui du modèle)
     marge: { default: 0.15 }, // débord autour du socle, en mètres
+    // le visiteur s'approche : la lumière s'allume quand sa tête passe à moins de cette distance
+    // (horizontale) du socle. Départ à 2,30 m → un pas d'environ 70 cm suffit. 0 = désactivé.
+    approche: { default: 1.6 },
   },
   init() {
     this.boite = null;
@@ -93,6 +96,7 @@ AFRAME.registerComponent("projecteur-toucher", {
         this.el.object3D.traverse((o) => {
           if (o.isMesh && o.material.color.getHexString() === "4a463f") socle.expandByObject(o);
         });
+      this.socle = socle;
       this.boite = new THREE.Box3(
         new THREE.Vector3(socle.min.x - this.data.marge, socle.max.y, socle.min.z - this.data.marge),
         new THREE.Vector3(socle.max.x + this.data.marge, tout.max.y, socle.max.z + this.data.marge),
@@ -135,7 +139,16 @@ AFRAME.registerComponent("projecteur-toucher", {
   },
   tick() {
     if (this.fait || !this.boite) return;
-    // seules les mains comptent : il faut tendre la main au-dessus du socle, vers le squelette
+    // 1) le visiteur fait un pas vers le squelette : distance au sol entre sa tête et le socle
+    const camera = this.el.sceneEl.camera;
+    if (this.data.approche > 0 && camera) {
+      camera.getWorldPosition(this.p);
+      const s = this.socle;
+      const dx = Math.max(s.min.x - this.p.x, 0, this.p.x - s.max.x);
+      const dz = Math.max(s.min.z - this.p.z, 0, this.p.z - s.max.z);
+      if (Math.hypot(dx, dz) <= this.data.approche) return this.allumer();
+    }
+    // 2) ou il tend la main au-dessus du socle, vers le squelette
     for (const main of this.el.sceneEl.querySelectorAll("[hand-controls], [hand-tracking-controls]")) {
       const p = this.boutDeMain(main);
       if (p && this.boite.containsPoint(p)) return this.allumer();
